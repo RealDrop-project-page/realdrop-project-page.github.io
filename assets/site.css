@@ -310,3 +310,9 @@ table.res {
   html { scroll-behavior: auto; }
   .hero__title-main { animation: none; }
 }
+
+/* Hero block centered, as on the 4DAnyone page */
+.hero .container > .hero__title,
+.hero .container > .hero__title > span { text-align: center; }
+.hero .authors,
+.hero .affiliations { justify-content: center; }
