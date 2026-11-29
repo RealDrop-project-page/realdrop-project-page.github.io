@@ -174,72 +174,12 @@
   </div>
 </section>
 
-<!-- Quantitative comparison -->
-<section class="section" id="quantitative">
-  <div class="container">
-    <div class="section__head"><h2>Quantitative Comparison</h2></div>
-    <div class="tables tables--one">
-      <div>
-        <h3 class="tbl-title">Comparison with state-of-the-art methods</h3>
-        <div class="tbl-scroll"><table class="res cap">
-          <thead><tr><th>Metric</th><th>OmniPhysGS</th><th>DreamPhysics</th><th>PhyMAGIC</th><th>PhysGM</th><th>PhysMAS</th><th>Phys4DGen</th><th>Ours</th></tr></thead>
-          <tbody>
-            <tr><td>CLIP<sub>sim</sub>↑</td><td>0.2091</td><td>0.2291</td><td>0.2520</td><td>0.2748</td><td class="b2">0.2787</td><td>0.2731</td><td class="b1">0.3054</td></tr>
-            <tr><td>UPR↑</td><td>4%</td><td>5%</td><td>–</td><td class="b2">9%</td><td>–</td><td>6%</td><td class="b1">76%</td></tr>
-          </tbody>
-        </table></div>
-      </div>
-    </div>
-    <div class="tables tables--one">
-      <div>
-        <h3 class="tbl-title">Capability comparison</h3>
-        <div class="tbl-scroll"><table class="res cap">
-          <thead><tr><th>Capability</th><th>PhysGM</th><th>Phys4DGen</th><th>PhyMAGIC</th><th>GaussianFluent</th><th>ReconPhys</th><th>Ours</th></tr></thead>
-          <tbody>
-            <tr><td>Single-image reconstruction</td><td>✓</td><td>✓</td><td>✓</td><td>×</td><td>×</td><td class="b1">✓</td></tr>
-            <tr><td>Automatic physical inference</td><td>✓</td><td>✓</td><td>✓</td><td>×</td><td>✓</td><td class="b1">✓</td></tr>
-            <tr><td>Heterogeneous material reconstruction</td><td>×</td><td>✓</td><td>×</td><td>NA</td><td>×</td><td class="b1">✓</td></tr>
-            <tr><td>Test-time physics validation</td><td>×</td><td>×</td><td>✓</td><td>×</td><td>×</td><td class="b1">✓</td></tr>
-            <tr><td>Fragile fracture</td><td>×</td><td>×</td><td>×</td><td>✓</td><td>×</td><td class="b1">✓</td></tr>
-          </tbody>
-        </table></div>
-      </div>
-    </div>
-    <p class="tbl-note">UPR: User Preference Rate from a 100-participant study. CLIP<sub>sim</sub> for PhyMAGIC and PhysMAS is taken from their papers; UPR is unavailable for both.</p>
-  </div>
-</section>
 
 <!-- Ablation -->
 <section class="section" id="ablation">
   <div class="container">
     <div class="section__head"><h2>Ablation Studies</h2></div>
-    <div class="tables">
-      <div>
-        <h3 class="tbl-title">Ablation of RealDrop components</h3>
-        <table class="res">
-          <thead><tr><th>Variant</th><th>CLIP<sub>sim</sub>↑</th><th>UPR↑</th></tr></thead>
-          <tbody>
-            <tr><td>w/o Part-Aware Modeling</td><td>0.2705</td><td>14%</td></tr>
-            <tr><td>w/o Fracture-Aware Simulation</td><td>0.2732</td><td>9%</td></tr>
-            <tr><td>w/o Peak Selection</td><td>0.2848</td><td>19%</td></tr>
-            <tr><td>w/o Liquid Modeling</td><td class="b2">0.2978</td><td class="b2">21%</td></tr>
-            <tr class="ours"><td>Full Model</td><td class="b1">0.3054</td><td class="b1">37%</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div>
-        <h3 class="tbl-title">Validation of PhysLab</h3>
-        <table class="res">
-          <thead><tr><th>Inference Strategy</th><th>CLIP<sub>sim</sub>↑</th><th>UPR↑</th></tr></thead>
-          <tbody>
-            <tr><td>Single-Pass VLM</td><td class="b2">0.2712</td><td class="b2">15%</td></tr>
-            <tr><td>24-Layer Transformer</td><td>0.2634</td><td>7%</td></tr>
-            <tr class="ours"><td>Full Model</td><td class="b1">0.3054</td><td class="b1">78%</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-    <div class="grid2">
+    <div class="grid2" style="margin-top:0">
       <div class="col">
         <figure class="fig" style="--w:344px">
           <div class="plate"><img loading="lazy" decoding="async" src="media/fig/abl_srps.jpg" alt="Ablation: without peak selection, without SRPS, full model on a mug"></div>
