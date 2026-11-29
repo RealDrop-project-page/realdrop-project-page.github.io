@@ -329,3 +329,14 @@ table.res {
 /* Method name and title on one line */
 .hero__title-main, .hero__title-sub { display: inline; }
 .hero__title-sub { margin-top: 0; }
+
+/* Logo lockup: logo left, title right (4DAnyone hero) */
+.hero .container > .hero__title { display: flex; align-items: center; justify-content: center; gap: 0.6em; }
+.hero__logo { flex: none; width: auto; height: 2.3em; }
+.hero .container > .hero__title > .hero__title-text { text-align: left; }
+.hero__title-text > span { text-align: left; }
+@media (max-width: 720px) {
+  .hero .container > .hero__title { flex-direction: column; gap: 0.5rem; }
+  .hero .container > .hero__title > .hero__title-text, .hero__title-text > span { text-align: center; }
+  .hero__logo { height: 3.2rem; }
+}
