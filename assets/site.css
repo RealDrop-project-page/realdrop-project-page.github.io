@@ -325,3 +325,7 @@ table.res {
 .col { gap: 4rem; }
 .panel > .fig + .fig { margin-top: 4rem; }
 #abstract .section__head h2 { text-align: center; }
+
+/* Method name and title on one line */
+.hero__title-main, .hero__title-sub { display: inline; }
+.hero__title-sub { margin-top: 0; }
