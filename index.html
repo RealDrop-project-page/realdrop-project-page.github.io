@@ -2,200 +2,199 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RealDrop: Making Objects Drop as They Should from a Single Image</title>
 <meta name="description" content="RealDrop reconstructs physically interactive 3D objects from a single image and predicts how they realistically respond when dropped.">
-<meta property="og:title" content="Making Objects Drop as They Should from a Single Image">
+<meta property="og:title" content="RealDrop: Making Objects Drop as They Should from a Single Image">
 <meta property="og:description" content="RealDrop reconstructs physically interactive 3D objects from a single image and predicts how they realistically respond when dropped.">
 <meta property="og:image" content="media/fig/teaser.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1d1f'/%3E%3Cpath d='M16 6c-4 6-7 9.5-7 13a7 7 0 0 0 14 0c0-3.5-3-7-7-13z' fill='%230071e3'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23000'/%3E%3Cpath d='M16 6c-4 6-7 9.5-7 13a7 7 0 0 0 14 0c0-3.5-3-7-7-13z' fill='%2340A5EB'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
-<script>document.documentElement.classList.add('js')</script>
 <script src="assets/site.js" defer></script>
 </head>
 <body>
+<main id="top">
 
-<nav class="nav" aria-label="RealDrop">
-  <a class="nav-title" href="#top">RealDrop</a>
-</nav>
-
-<main id="main">
-
-<!-- HERO -->
-<section class="hero" id="top">
-  <div class="wrap">
-    <p class="eyebrow rv">RealDrop</p>
-    <h1 class="hx title rv">Making Objects Drop as They Should from a Single Image</h1>
-    <!-- TODO: replace with the author list after the review period -->
-    <p class="authors rv"><b>Anonymous Authors</b></p>
+<!-- Hero -->
+<section class="hero">
+  <div class="container">
+    <h1 class="hero__title">
+      <span class="hero__title-main">RealDrop:</span>
+      <span class="hero__title-sub">Making Objects Drop as They Should from a Single Image</span>
+    </h1>
+    <!-- Replace with the author list after the review period -->
+    <p class="authors">Anonymous Authors</p>
   </div>
-  <div class="wrap-mid hero-stage">
-    <div class="ph vid rv">
-      <video id="heroV" src="media/video/results.mp4" poster="media/video/results.jpg" muted loop playsinline autoplay preload="auto" aria-label="RealDrop results: objects reconstructed from single images dropping, fracturing and spilling"></video>
+  <div class="container hero__teaser">
+    <div class="frame">
+      <video src="media/video/results.mp4" poster="media/video/results.jpg" muted loop playsinline autoplay preload="auto" aria-label="RealDrop results: objects reconstructed from single images dropping, fracturing and spilling"></video>
     </div>
   </div>
 </section>
 
-<!-- HIGHLIGHTS -->
-<section class="sec" id="highlights">
-  <div class="wrap-mid">
-    <h2 class="hl-head rv">Video Results</h2>
-    <figure class="vfig rv">
-      <h3>Comparison with State-of-the-Art Methods</h3>
-      <div class="ph vid"><video data-src="media/video/comp_sota.mp4" poster="media/video/comp_sota.jpg" muted loop playsinline preload="none"></video></div>
-    </figure>
-    <figure class="vfig rv">
-      <h3>Comparison of Material-Dependent Impact Responses</h3>
-      <div class="ph vid"><video data-src="media/video/comp_material.mp4" poster="media/video/comp_material.jpg" muted loop playsinline preload="none"></video></div>
-    </figure>
-    <figure class="vfig rv">
-      <h3>Comparison with Coding Agents and Video Generation Methods</h3>
-      <div class="ph vid"><video data-src="media/video/comp_agents.mp4" poster="media/video/comp_agents.jpg" muted loop playsinline preload="none"></video></div>
-    </figure>
-    <figure class="vfig rv">
-      <h3>Comparison with Video Generation and World Models</h3>
-      <div class="ph vid"><video data-src="media/video/comp_worldmodel.mp4" poster="media/video/comp_worldmodel.jpg" muted loop playsinline preload="none"></video></div>
-    </figure>
-    <figure class="vfig rv" style="max-width:520px;margin-inline:auto">
-      <h3>Additional Results</h3>
-      <div class="ph vid"><video data-src="media/video/more_results.mp4" poster="media/video/more_results.jpg" muted loop playsinline preload="none"></video></div>
+<!-- Abstract -->
+<section class="section" id="abstract">
+  <div class="container">
+    <div class="section__head"><h2>Abstract</h2></div>
+    <p class="abstract">Single-image physical reconstruction aims to recover a 3D asset that not only matches appearance but also responds realistically to physical interactions. We focus on object dropping, a particularly revealing setting where impact can trigger diverse and coupled responses, including rebound, deformation, fracture, component motion, liquid release, and splash. However, existing physics-aware reconstruction methods often rely on deformation-dominated physical representations, causing materially complex objects to collapse to overly simple or physically incorrect impact behaviors. We present <b>RealDrop</b>, a framework for predicting realistic dropping responses from a single image. RealDrop constructs part-aware physical assets and introduces a <b>Stress-Responsive Particle System (SRPS)</b> that supports appropriate solid responses from elastic rebound to spatially coherent fracture, together with an <b>SPH-based formulation</b> for liquid dynamics. These representations allow distinct physical behaviors to coexist and interact within heterogeneous objects. We further introduce <b>PhysLab</b>, which turns physical-property inference from appearance-based prediction into consequence-driven verification by executing predicted properties through simulation and iteratively correcting those that produce physically inconsistent outcomes. Extensive experiments demonstrate that RealDrop produces substantially more realistic and expressive impact responses across diverse single-image inputs.</p>
+    <figure class="fig">
+      <div class="plate"><img loading="lazy" decoding="async" src="media/fig/teaser.jpg" width="1920" height="1245" alt="RealDrop teaser: bowls, plates, a cake, a wine bottle and apples reconstructed from single images and their impact responses"></div>
+      <figcaption class="caption">RealDrop reconstructs physically interactive 3D objects from a single image and predicts how they realistically respond when dropped.</figcaption>
     </figure>
   </div>
 </section>
 
-<!-- ABSTRACT -->
-<section class="sec band" id="abstract">
-  <div class="wrap-copy">
-    <h2 class="hl-head rv">Abstract</h2>
-    <div class="lede rv">
-      <p>Single-image physical reconstruction aims to recover a 3D asset that not only matches appearance but also responds realistically to physical interactions. We focus on object dropping, a particularly revealing setting where impact can trigger diverse and coupled responses, including rebound, deformation, fracture, component motion, liquid release, and splash. However, existing physics-aware reconstruction methods often rely on deformation-dominated physical representations, causing materially complex objects to collapse to overly simple or physically incorrect impact behaviors.</p>
-      <p>We present <b>RealDrop</b>, a framework for predicting realistic dropping responses from a single image. RealDrop constructs part-aware physical assets and introduces a <b>Stress-Responsive Particle System (SRPS)</b> that supports appropriate solid responses from elastic rebound to spatially coherent fracture, together with an <b>SPH-based formulation</b> for liquid dynamics. These representations allow distinct physical behaviors to coexist and interact within heterogeneous objects. We further introduce <b>PhysLab</b>, which turns physical-property inference from appearance-based prediction into consequence-driven verification by executing predicted properties through simulation and iteratively correcting those that produce physically inconsistent outcomes. Extensive experiments demonstrate that RealDrop produces substantially more realistic and expressive impact responses across diverse single-image inputs.</p>
-    </div>
-  </div>
-  <div class="wrap">
-    <figure class="fig sm rv" style="--w:990px">
-      <div class="ph pad"><img class="zoom" loading="lazy" decoding="async" src="media/fig/teaser.jpg" alt="RealDrop teaser: bowls, plates, a cake, a wine bottle and apples reconstructed from single images and their impact responses"></div>
-      <figcaption>RealDrop reconstructs physically interactive 3D objects from a single image and predicts how they realistically respond when dropped.</figcaption>
+<!-- Method -->
+<section class="section" id="method">
+  <div class="container">
+    <div class="section__head"><h2>Method</h2></div>
+    <p class="prose">Given a single image, RealDrop reconstructs a part-aware 3D Gaussian asset and simulates solid and liquid components using our Stress-Responsive Particle System (SRPS) and SPH-based simulation, respectively. To infer physical properties without observed interactions, we introduce PhysLab, a VLM-guided simulation-in-the-loop framework.</p>
+    <figure class="fig" style="margin-top:2rem">
+      <div class="plate"><img loading="lazy" decoding="async" src="media/fig/overview.jpg" width="1920" height="1012" alt="Overview of RealDrop: part-aware reconstruction, physical inference and hypothesis, and PhysLab with the Stress-Responsive Particle System"></div>
+      <figcaption class="caption"><b>Overview of RealDrop.</b> Given a single image, RealDrop reconstructs a part-aware Gaussian asset and initializes component-wise physical properties and expected impact behaviors. PhysLab treats these properties as executable hypotheses and iteratively refines them through simulation and rendered feedback. The resulting asset combines SRPS for solid responses with an SPH-based liquid model.</figcaption>
     </figure>
-    <div class="stats">
-      <div class="stat rv"><div class="num">76<small>%</small></div><div class="lab">User Preference Rate (UPR) in a five-method user study</div></div>
-      <div class="stat rv"><div class="num">0.3054</div><div class="lab">CLIP<sub>sim</sub> on the evaluation set</div></div>
-      <div class="stat rv"><div class="num">50</div><div class="lab">test objects from Objaverse and PhysAssets</div></div>
-      <div class="stat rv"><div class="num">≤5</div><div class="lab">maximum number of PhysLab refinement rounds</div></div>
-    </div>
-  </div>
-</section>
 
-<!-- METHOD -->
-<section class="sec band" id="method">
-  <div class="wrap">
-    <h2 class="hl-head rv">Method</h2>
-    <figure class="fig sm rv" style="--w:980px">
-      <div class="ph pad"><img class="zoom" loading="lazy" decoding="async" src="media/fig/overview.jpg" alt="Overview of RealDrop: part-aware reconstruction, physical inference and hypothesis, and PhysLab with the Stress-Responsive Particle System"></div>
-      <figcaption><b>Overview of RealDrop.</b> Given a single image, RealDrop reconstructs a part-aware Gaussian asset and initializes component-wise physical properties and expected impact behaviors. PhysLab treats these properties as executable hypotheses and iteratively refines them through simulation and rendered feedback. The resulting asset combines SRPS for solid responses with an SPH-based liquid model.</figcaption>
+    <h3 class="sub">Part-Aware Physical Asset Construction</h3>
+    <p class="prose">We first construct a part-decomposed 3D asset following OmniPart, decoded into 3D Gaussian primitives that serve as the appearance representation. A VLM agent inspects each semantic part and determines whether it should be modeled as a solid body or a hollow shell, and whether a hollow part contains internal material; hidden contents such as liquid are completed by inpainting and added as an additional part. The completed asset is sampled into simulation particles on a shared lattice, and the reconstructed Gaussians are bound to the particles of the corresponding parts so that appearance follows the physical evolution of each part.</p>
+
+    <h3 class="sub">Stress-Responsive Particle System</h3>
+    <p class="prose">SRPS combines energy-driven bond failure with stress-guided, spatially coherent crack propagation. It maintains persistent material connectivity for solids and explicitly evolves this connectivity as cracks form and propagate.</p>
+    <ul class="prose">
+      <li><strong>Energy-driven bond failure.</strong> A bond becomes eligible for tensile failure only when it is stretched and stores sufficient elastic energy to overcome the material fracture energy.</li>
+      <li><strong>Stress-guided crack initiation.</strong> The local stress tensor is estimated from the surviving material connections; regions of high tensile stress provide crack nucleation candidates, and the principal tensile direction determines the local crack orientation.</li>
+      <li><strong>Finite crack propagation.</strong> Local peak selection retains only locally dominant failure candidates, and each crack is represented by a union of finite disks that a bond must intersect to extend it.</li>
+      <li><strong>SPH-based liquid simulation.</strong> Liquid particles interact through dynamically updated neighborhoods and exchange forces with solid particles. Leakage occurs once fracture produces a sufficiently large opening; the liquid surface is rendered with surface-aligned anisotropic Gaussians.</li>
+    </ul>
+    <figure class="fig" style="margin-top:2rem">
+      <div class="plate"><img loading="lazy" decoding="async" src="media/fig/mechanism.jpg" width="1920" height="647" alt="Mechanistic comparison of MPM, spring-mass and SRPS fracture"></div>
+      <figcaption class="caption"><b>Mechanistic comparison with Spring–Mass and MPM.</b> Spring–Mass breaks bonds using local stretch thresholds, often causing either excessive fragmentation or no fracture, while standard MPM preserves a continuous material representation and does not natively form crack surfaces. SRPS uses stress-guided bond failure and energy-consistent crack-front propagation to produce spatially coherent fractures.</figcaption>
     </figure>
-    <div class="steps">
-      <div class="step rv"><span class="k">3.1</span><h3>Part-Aware Physical Asset Construction</h3><p>OmniPart reconstructs a part-decomposed 3D Gaussian asset. A VLM agent decides whether each part is a solid body or a hollow shell, inpaints hidden contents such as liquid, and binds Gaussians to simulation particles.</p></div>
-      <div class="step rv"><span class="k">3.2</span><h3>Stress-Responsive Particle System</h3><p>Combines energy-driven bond failure, stress-guided crack initiation, local peak selection, and finite crack propagation, so that solids deform and rebound when intact and separate into coherent fragments upon material failure.</p></div>
-      <div class="step rv"><span class="k">3.2</span><h3>SPH-Based Liquid Simulation</h3><p>Liquid particles interact through dynamically updated neighborhoods and exchange forces with solid particles. Leakage occurs once fracture produces a sufficiently large opening; the liquid surface is rendered with surface-aligned anisotropic Gaussians.</p></div>
-      <div class="step rv"><span class="k">3.3</span><h3>PhysLab</h3><p>A VLM-guided, simulation-in-the-loop inference pipeline. Part-wise physical properties are simulated, rendered, compared with the hypothesized behavior, and iteratively refined for at most five rounds.</p></div>
-    </div>
-    <figure class="fig sm rv" style="--w:988px">
-      <div class="ph pad"><img class="zoom" loading="lazy" decoding="async" src="media/fig/mechanism.jpg" alt="Mechanistic comparison of MPM, spring-mass and SRPS fracture"></div>
-      <figcaption><b>Mechanistic comparison with Spring–Mass and MPM.</b> Spring–Mass breaks bonds using local stretch thresholds, often causing either excessive fragmentation or no fracture, while standard MPM does not natively form crack surfaces. SRPS uses stress-guided bond failure and energy-consistent crack-front propagation to produce spatially coherent fractures.</figcaption>
+
+    <h3 class="sub">PhysLab: Simulation-Guided Physical Property Inference</h3>
+    <p class="prose">The agent predicts the expected dropping behavior and initial physical configuration of each part, including its material type and parameters. RealDrop then simulates and renders the interaction, providing the rendered results and CLIP<sub>sim</sub> score as feedback. The agent identifies discrepancies between the simulated and expected behaviors and iteratively refines the corresponding physical properties, performing at most five refinement rounds.</p>
+    <figure class="fig" style="margin-top:2rem">
+      <div class="plate"><img loading="lazy" decoding="async" src="media/fig/physlab.jpg" width="1920" height="774" alt="PhysLab: part decomposition, physical property inference with a VLM, simulation and rendering, and structured part-wise properties"></div>
+      <figcaption class="caption"><b>PhysLab.</b> From the input image and its part decomposition, the VLM agent (Qwen3) predicts material and fracture properties for each part. The hypothesized properties are verified through simulation and rendering, yielding structured part-wise properties (<i>E</i>, <i>ρ</i>, <i>G</i><sub>c</sub>, cohesion).</figcaption>
     </figure>
   </div>
 </section>
 
-<!-- QUALITATIVE -->
-<section class="sec" id="results">
-  <div class="wrap">
-    <div class="center">
-      <h2 class="hl-head rv">Qualitative Comparison</h2>
-    </div>
-    <div class="seg-row"><div class="seg" role="tablist" aria-label="Comparison sets" data-tabs="cmp">
-      <button role="tab" aria-selected="true" aria-controls="cmp-sota" id="t-sota">State-of-the-art methods</button>
-      <button role="tab" aria-selected="false" aria-controls="cmp-mat" id="t-mat" tabindex="-1">Fracture simulation methods</button>
-      <button role="tab" aria-selected="false" aria-controls="cmp-agent" id="t-agent" tabindex="-1">Agent-based methods</button>
-      <button role="tab" aria-selected="false" aria-controls="cmp-video" id="t-video" tabindex="-1">Video generation and world models</button>
-    </div></div>
-
-    <div class="panel" role="tabpanel" id="cmp-sota" aria-labelledby="t-sota">
-      <figure class="fig sm" style="--w:940px">
-        <div class="ph pad"><img class="zoom" loading="lazy" decoding="async" src="media/fig/qualitative.jpg" alt="Qualitative comparison against PhysGM, DreamPhysics, OmniPhysGS and Phys4DGen"></div>
-        <figcaption><b>Qualitative comparison</b> against PhysGM, DreamPhysics, OmniPhysGS, and Phys4DGen. For an apple-filled ceramic bowl, the bowl fractures while the apples remain intact and roll out; for a beer bottle, the glass shatters and the liquid is released.</figcaption>
-      </figure>
-    </div>
-
-    <div class="panel" role="tabpanel" id="cmp-mat" aria-labelledby="t-mat" hidden>
-      <div class="stack">
-        <figure class="fig sm" style="--w:962px">
-          <div class="ph pad"><img class="zoom" loading="lazy" decoding="async" src="media/fig/s_material.jpg" alt="Material-dependent impact responses compared with Breaking Good, GaussianFluent and GS Fracture"></div>
-          <figcaption><b>Comparison of material-dependent impact responses</b> with Breaking Good, GaussianFluent, and GS Fracture. Elastic objects rebound without fragmentation, while brittle objects fracture into distinct fragments.</figcaption>
-        </figure>
-        <figure class="fig sm" style="--w:990px">
-          <div class="ph pad"><img class="zoom" loading="lazy" decoding="async" src="media/fig/s_bowls.jpg" alt="Fracture results on four bowls compared with GaussianFluent"></div>
-          <figcaption><b>Fracture results on four bowls: RealDrop vs. GaussianFluent (CD-MPM).</b> RealDrop breaks the bowls into separate fragments that retain their original shape and surface patterns, whereas GaussianFluent causes the bowls to deform and collapse.</figcaption>
-        </figure>
+<!-- Video results -->
+<section class="section" id="videos">
+  <div class="container">
+    <div class="section__head"><h2>Video Results</h2></div>
+    <div data-tabs>
+      <div class="tabs__platter"><div class="tabs__list" role="tablist" aria-label="Video results">
+        <button class="tabs__tab" role="tab" aria-selected="true" aria-controls="v-sota" id="vt-sota">State-of-the-Art Methods</button>
+        <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="v-mat" id="vt-mat" tabindex="-1">Material Responses</button>
+        <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="v-agent" id="vt-agent" tabindex="-1">Coding Agents</button>
+        <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="v-world" id="vt-world" tabindex="-1">World Models</button>
+        <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="v-more" id="vt-more" tabindex="-1">Additional Results</button>
+      </div></div>
+      <div class="panel" role="tabpanel" id="v-sota" aria-labelledby="vt-sota">
+        <div class="frame"><video data-src="media/video/comp_sota.mp4" poster="media/video/comp_sota.jpg" muted loop playsinline preload="none" controls></video></div>
+        <p class="caption"><b>Comparison with State-of-the-Art Methods.</b></p>
       </div>
-    </div>
-
-    <div class="panel" role="tabpanel" id="cmp-agent" aria-labelledby="t-agent" hidden>
-      <div class="stack">
-        <figure class="fig sm" style="--w:312px">
-          <div class="ph pad"><img class="zoom" loading="lazy" decoding="async" src="media/fig/physmas.jpg" alt="Comparison with PhysMAS and PhysAgent on a cake"></div>
-          <figcaption><b>Comparison with PhysMAS and PhysAgent.</b></figcaption>
-        </figure>
-        <figure class="fig sm" style="--w:992px">
-          <div class="ph pad"><img class="zoom" loading="lazy" decoding="async" src="media/fig/s_conditions.jpg" alt="RealDrop simulations of nine instances under varying drop height, impact surface and initial speed"></div>
-          <figcaption><b>RealDrop simulations of nine instances under varying impact conditions.</b> Rows vary drop height (0.4, 0.9, and 1.5 m), impact surface (stone, wood, and carpet), and initial speed (0, 2.5, and 5 m/s).</figcaption>
-        </figure>
+      <div class="panel" role="tabpanel" id="v-mat" aria-labelledby="vt-mat" hidden>
+        <div class="frame"><video data-src="media/video/comp_material.mp4" poster="media/video/comp_material.jpg" muted loop playsinline preload="none" controls></video></div>
+        <p class="caption"><b>Comparison of Material-Dependent Impact Responses.</b></p>
       </div>
-    </div>
-
-    <div class="panel" role="tabpanel" id="cmp-video" aria-labelledby="t-video" hidden>
-      <div class="stack">
-        <figure class="fig sm" style="--w:988px">
-          <div class="ph pad"><img class="zoom" loading="lazy" decoding="async" src="media/fig/s_videogen.jpg" alt="A wooden cube falling onto a block house: RealDrop vs Wan2.2, HyNoMas, PhysisForcing and Cosmos 3"></div>
-          <figcaption><b>Physical consistency in multi-object impacts: RealDrop vs. video generation and world models.</b> A wooden cube falls onto a house assembled from separate rigid toy blocks. RealDrop captures the cube knocking the roof aside and dislodging the supporting blocks.</figcaption>
-        </figure>
-        <figure class="fig sm" style="--w:1000px">
-          <div class="ph pad"><img class="zoom" loading="lazy" decoding="async" src="media/fig/s_multiobj.jpg" alt="Additional multi-object interactions: a ball rolling into a water-filled glass, a sphere striking a glass tabletop"></div>
-          <figcaption><b>Additional multi-object interaction scenarios:</b> a ball rolling into a water-filled glass near the table edge, and a falling sphere striking a glass tabletop supporting multiple objects.</figcaption>
-        </figure>
+      <div class="panel" role="tabpanel" id="v-agent" aria-labelledby="vt-agent" hidden>
+        <div class="frame"><video data-src="media/video/comp_agents.mp4" poster="media/video/comp_agents.jpg" muted loop playsinline preload="none" controls></video></div>
+        <p class="caption"><b>Comparison with Coding Agents and Video Generation Methods.</b></p>
+      </div>
+      <div class="panel" role="tabpanel" id="v-world" aria-labelledby="vt-world" hidden>
+        <div class="frame"><video data-src="media/video/comp_worldmodel.mp4" poster="media/video/comp_worldmodel.jpg" muted loop playsinline preload="none" controls></video></div>
+        <p class="caption"><b>Comparison with Video Generation and World Models.</b></p>
+      </div>
+      <div class="panel" role="tabpanel" id="v-more" aria-labelledby="vt-more" hidden>
+        <div class="frame" style="max-width:520px"><video data-src="media/video/more_results.mp4" poster="media/video/more_results.jpg" muted loop playsinline preload="none" controls></video></div>
+        <p class="caption"><b>Additional Results.</b></p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- QUANTITATIVE -->
-<section class="sec band" id="benchmark">
-  <div class="wrap">
-    <h2 class="hl-head rv">Quantitative Comparison</h2>
-    <div class="duo">
-      <div class="card rv">
-        <h3>Comparison with state-of-the-art methods</h3>
-        <table class="res small-tbl">
-          <thead><tr><th>Method</th><th>CLIP<sub>sim</sub>↑</th><th>UPR↑</th></tr></thead>
+<!-- Qualitative comparison -->
+<section class="section" id="comparison">
+  <div class="container">
+    <div class="section__head"><h2>Qualitative Comparison</h2></div>
+    <div data-tabs>
+      <div class="tabs__platter"><div class="tabs__list" role="tablist" aria-label="Comparison sets">
+        <button class="tabs__tab" role="tab" aria-selected="true" aria-controls="c-sota" id="ct-sota">State-of-the-Art Methods</button>
+        <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="c-frac" id="ct-frac" tabindex="-1">Fracture Simulation</button>
+        <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="c-agent" id="ct-agent" tabindex="-1">Agent-Based Methods</button>
+        <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="c-video" id="ct-video" tabindex="-1">Video Generation and World Models</button>
+      </div></div>
+
+      <div class="panel" role="tabpanel" id="c-sota" aria-labelledby="ct-sota">
+        <figure class="fig" style="--w:940px">
+          <div class="plate"><img loading="lazy" decoding="async" src="media/fig/qualitative.jpg" alt="Qualitative comparison against PhysGM, DreamPhysics, OmniPhysGS and Phys4DGen"></div>
+          <figcaption class="caption"><b>Qualitative comparison</b> against PhysGM, DreamPhysics, OmniPhysGS, and Phys4DGen. For an apple-filled ceramic bowl, the bowl fractures while the apples remain intact and roll out; for a beer bottle, the glass shatters and the liquid is released.</figcaption>
+        </figure>
+      </div>
+
+      <div class="panel" role="tabpanel" id="c-frac" aria-labelledby="ct-frac" hidden>
+        <figure class="fig" style="--w:962px">
+          <div class="plate"><img loading="lazy" decoding="async" src="media/fig/s_material.jpg" alt="Material-dependent impact responses compared with Breaking Good, GaussianFluent and GS Fracture"></div>
+          <figcaption class="caption"><b>Comparison of material-dependent impact responses</b> with Breaking Good, GaussianFluent, and GS Fracture. Elastic objects rebound without fragmentation, while brittle objects fracture into distinct fragments.</figcaption>
+        </figure>
+        <figure class="fig" style="--w:990px">
+          <div class="plate"><img loading="lazy" decoding="async" src="media/fig/s_bowls.jpg" alt="Fracture results on four bowls compared with GaussianFluent"></div>
+          <figcaption class="caption"><b>Fracture results on four bowls: RealDrop vs. GaussianFluent (CD-MPM).</b> RealDrop breaks the bowls into separate fragments that retain their original shape and surface patterns, whereas GaussianFluent causes the bowls to deform and collapse.</figcaption>
+        </figure>
+      </div>
+
+      <div class="panel" role="tabpanel" id="c-agent" aria-labelledby="ct-agent" hidden>
+        <figure class="fig" style="--w:312px">
+          <div class="plate"><img loading="lazy" decoding="async" src="media/fig/physmas.jpg" alt="Comparison with PhysMAS and PhysAgent on a cake"></div>
+          <figcaption class="caption"><b>Comparison with PhysMAS and PhysAgent.</b></figcaption>
+        </figure>
+        <figure class="fig" style="--w:992px">
+          <div class="plate"><img loading="lazy" decoding="async" src="media/fig/s_conditions.jpg" alt="RealDrop simulations of nine instances under varying drop height, impact surface and initial speed"></div>
+          <figcaption class="caption"><b>RealDrop simulations of nine instances under varying impact conditions.</b> Rows vary drop height (0.4, 0.9, and 1.5 m), impact surface (stone, wood, and carpet), and initial speed (0, 2.5, and 5 m/s).</figcaption>
+        </figure>
+      </div>
+
+      <div class="panel" role="tabpanel" id="c-video" aria-labelledby="ct-video" hidden>
+        <figure class="fig" style="--w:988px">
+          <div class="plate"><img loading="lazy" decoding="async" src="media/fig/s_videogen.jpg" alt="A wooden cube falling onto a block house: RealDrop vs Wan2.2, HyNoMas, PhysisForcing and Cosmos 3"></div>
+          <figcaption class="caption"><b>Physical consistency in multi-object impacts: RealDrop vs. video generation and world models.</b> A wooden cube falls onto a house assembled from separate rigid toy blocks. RealDrop captures the cube knocking the roof aside and dislodging the supporting blocks.</figcaption>
+        </figure>
+        <figure class="fig" style="--w:1000px">
+          <div class="plate"><img loading="lazy" decoding="async" src="media/fig/s_multiobj.jpg" alt="Additional multi-object interactions: a ball rolling into a water-filled glass, a sphere striking a glass tabletop"></div>
+          <figcaption class="caption"><b>Additional multi-object interaction scenarios:</b> a ball rolling into a water-filled glass near the table edge, and a falling sphere striking a glass tabletop supporting multiple objects.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Quantitative comparison -->
+<section class="section" id="quantitative">
+  <div class="container">
+    <div class="section__head"><h2>Quantitative Comparison</h2></div>
+    <div class="tables tables--one">
+      <div>
+        <h3 class="tbl-title">Comparison with state-of-the-art methods</h3>
+        <div class="tbl-scroll"><table class="res cap">
+          <thead><tr><th>Metric</th><th>OmniPhysGS</th><th>DreamPhysics</th><th>PhyMAGIC</th><th>PhysGM</th><th>PhysMAS</th><th>Phys4DGen</th><th>Ours</th></tr></thead>
           <tbody>
-            <tr><td>OmniPhysGS</td><td>0.2091</td><td>4%</td></tr>
-            <tr><td>DreamPhysics</td><td>0.2291</td><td>5%</td></tr>
-            <tr><td>PhyMAGIC</td><td>0.2520</td><td>–</td></tr>
-            <tr><td>PhysGM</td><td>0.2748</td><td class="b2">9%</td></tr>
-            <tr><td>PhysMAS</td><td class="b2">0.2787</td><td>–</td></tr>
-            <tr><td>Phys4DGen</td><td>0.2731</td><td>6%</td></tr>
-            <tr class="ours"><td>RealDrop (Ours)</td><td class="b1">0.3054</td><td class="b1">76%</td></tr>
+            <tr><td>CLIP<sub>sim</sub>↑</td><td>0.2091</td><td>0.2291</td><td>0.2520</td><td>0.2748</td><td class="b2">0.2787</td><td>0.2731</td><td class="b1">0.3054</td></tr>
+            <tr><td>UPR↑</td><td>4%</td><td>5%</td><td>–</td><td class="b2">9%</td><td>–</td><td>6%</td><td class="b1">76%</td></tr>
           </tbody>
-        </table>
+        </table></div>
       </div>
-      <div class="card rv">
-        <h3>Capability comparison</h3>
-        <div style="overflow-x:auto"><table class="res small-tbl cap" style="min-width:520px!important">
-          <thead><tr><th>Capability</th><th>PhysGM</th><th>Phys4DGen</th><th>PhyMAGIC</th><th>Gaussian&shy;Fluent</th><th>Recon&shy;Phys</th><th>Ours</th></tr></thead>
+    </div>
+    <div class="tables tables--one">
+      <div>
+        <h3 class="tbl-title">Capability comparison</h3>
+        <div class="tbl-scroll"><table class="res cap">
+          <thead><tr><th>Capability</th><th>PhysGM</th><th>Phys4DGen</th><th>PhyMAGIC</th><th>GaussianFluent</th><th>ReconPhys</th><th>Ours</th></tr></thead>
           <tbody>
             <tr><td>Single-image reconstruction</td><td>✓</td><td>✓</td><td>✓</td><td>×</td><td>×</td><td class="b1">✓</td></tr>
             <tr><td>Automatic physical inference</td><td>✓</td><td>✓</td><td>✓</td><td>×</td><td>✓</td><td class="b1">✓</td></tr>
@@ -210,14 +209,14 @@
   </div>
 </section>
 
-<!-- ABLATION -->
-<section class="sec" id="ablation">
-  <div class="wrap">
-    <h2 class="hl-head rv">Ablation Studies</h2>
-    <div class="duo">
-      <div class="card rv">
-        <h3>Ablation of RealDrop components</h3>
-        <table class="res small-tbl">
+<!-- Ablation -->
+<section class="section" id="ablation">
+  <div class="container">
+    <div class="section__head"><h2>Ablation Studies</h2></div>
+    <div class="tables">
+      <div>
+        <h3 class="tbl-title">Ablation of RealDrop components</h3>
+        <table class="res">
           <thead><tr><th>Variant</th><th>CLIP<sub>sim</sub>↑</th><th>UPR↑</th></tr></thead>
           <tbody>
             <tr><td>w/o Part-Aware Modeling</td><td>0.2705</td><td>14%</td></tr>
@@ -228,9 +227,9 @@
           </tbody>
         </table>
       </div>
-      <div class="card rv">
-        <h3>Validation of PhysLab</h3>
-        <table class="res small-tbl">
+      <div>
+        <h3 class="tbl-title">Validation of PhysLab</h3>
+        <table class="res">
           <thead><tr><th>Inference Strategy</th><th>CLIP<sub>sim</sub>↑</th><th>UPR↑</th></tr></thead>
           <tbody>
             <tr><td>Single-Pass VLM</td><td class="b2">0.2712</td><td class="b2">15%</td></tr>
@@ -240,55 +239,62 @@
         </table>
       </div>
     </div>
-    <div class="pair">
-      <figure class="fig sm rv" style="--w:344px">
-        <div class="ph pad"><img class="zoom" loading="lazy" decoding="async" src="media/fig/abl_srps.jpg" alt="Ablation: without peak selection, without SRPS, full model on a mug"></div>
-        <figcaption><b>Ablation of fracture-aware simulation and peak selection.</b> Without SRPS, the mug remains largely connected after impact; without peak selection, it breaks into excessively small fragments.</figcaption>
-      </figure>
-      <figure class="fig sm rv" style="--w:474px">
-        <div class="ph pad"><img class="zoom" loading="lazy" decoding="async" src="media/fig/s_physlab.jpg" alt="Part-aware modeling and PhysLab ablation on an apple-filled ceramic bowl"></div>
-        <figcaption><b>Qualitative evaluation of part-aware modeling and PhysLab.</b> Only the full model fractures the bowl while keeping the apples intact.</figcaption>
-      </figure>
-      <figure class="fig sm rv" style="--w:452px">
-      <div class="ph pad"><img class="zoom" loading="lazy" decoding="async" src="media/fig/abl_liquid.jpg" alt="Ablation of liquid modeling on a wine bottle"></div>
-      <figcaption><b>Ablation of liquid modeling.</b> Without liquid modeling, Gaussian particles disperse independently; the full model preserves collective liquid release, flow, and spreading.</figcaption>
+    <div class="grid2">
+      <div class="col">
+        <figure class="fig" style="--w:344px">
+          <div class="plate"><img loading="lazy" decoding="async" src="media/fig/abl_srps.jpg" alt="Ablation: without peak selection, without SRPS, full model on a mug"></div>
+          <figcaption class="caption"><b>Ablation of fracture-aware simulation and peak selection.</b> Without SRPS, the mug remains largely connected after impact; without peak selection, it breaks into excessively small fragments.</figcaption>
+        </figure>
+        <figure class="fig" style="--w:452px">
+          <div class="plate"><img loading="lazy" decoding="async" src="media/fig/abl_liquid.jpg" alt="Ablation of liquid modeling on a wine bottle"></div>
+          <figcaption class="caption"><b>Ablation of liquid modeling.</b> Without liquid modeling, Gaussian particles disperse independently; the full model preserves collective liquid release, flow, and spreading.</figcaption>
+        </figure>
+      </div>
+      <div class="col">
+        <figure class="fig" style="--w:474px">
+          <div class="plate"><img loading="lazy" decoding="async" src="media/fig/s_physlab.jpg" alt="Part-aware modeling and PhysLab ablation on an apple-filled ceramic bowl"></div>
+          <figcaption class="caption"><b>Qualitative evaluation of part-aware modeling and PhysLab.</b> Only the full model fractures the bowl while keeping the apples intact.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Generalization -->
+<section class="section" id="wild">
+  <div class="container">
+    <div class="section__head"><h2>In-the-Wild Generalization</h2></div>
+    <figure class="fig" style="--w:990px">
+      <div class="plate"><img loading="lazy" decoding="async" src="media/fig/s_fracture.jpg" alt="Impact-induced fracture of various fragile objects"></div>
+      <figcaption class="caption"><b>Qualitative results of impact-induced fracture.</b> RealDrop produces distinct fragments across a variety of fragile objects.</figcaption>
     </figure>
+    <div class="grid2">
+      <div class="col">
+        <figure class="fig" style="--w:474px">
+          <div class="plate"><img loading="lazy" decoding="async" src="media/fig/wild.jpg" alt="In-the-wild results: a plate and a watermelon"></div>
+          <figcaption class="caption">RealDrop generalizes to in-the-wild single-image inputs and produces object-dependent impact responses.</figcaption>
+        </figure>
+        <figure class="fig" style="--w:444px">
+          <div class="plate"><img loading="lazy" decoding="async" src="media/fig/s_beyond.jpg" alt="Physical interactions beyond dropping: baguette bending and paper stretching"></div>
+          <figcaption class="caption"><b>Physical interactions beyond dropping.</b> RealDrop supports diverse external manipulations, including paper stretching and bending.</figcaption>
+        </figure>
+      </div>
+      <div class="col">
+        <figure class="fig" style="--w:472px">
+          <div class="plate"><img loading="lazy" decoding="async" src="media/fig/s_wild.jpg" alt="Additional in-the-wild results"></div>
+          <figcaption class="caption"><b>Additional qualitative results on in-the-wild data.</b></figcaption>
+        </figure>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- GENERALIZATION -->
-<section class="sec band" id="wild">
-  <div class="wrap">
-    <h2 class="hl-head rv">In-the-Wild Generalization</h2>
-    <figure class="fig sm rv" style="--w:990px">
-        <div class="ph pad"><img class="zoom" loading="lazy" decoding="async" src="media/fig/s_fracture.jpg" alt="Impact-induced fracture of various fragile objects"></div>
-        <figcaption><b>Qualitative results of impact-induced fracture.</b> RealDrop produces distinct fragments across a variety of fragile objects.</figcaption>
-      </figure>
-    <div class="pair">
-      <figure class="fig sm rv" style="--w:474px">
-        <div class="ph pad"><img class="zoom" loading="lazy" decoding="async" src="media/fig/wild.jpg" alt="In-the-wild results: a plate and a watermelon"></div>
-        <figcaption>RealDrop generalizes to in-the-wild single-image inputs and produces object-dependent impact responses.</figcaption>
-      </figure>
-      <figure class="fig sm rv" style="--w:472px">
-        <div class="ph pad"><img class="zoom" loading="lazy" decoding="async" src="media/fig/s_wild.jpg" alt="Additional in-the-wild results"></div>
-        <figcaption><b>Additional qualitative results on in-the-wild data.</b></figcaption>
-      </figure>
-      <figure class="fig sm rv" style="--w:444px">
-        <div class="ph pad"><img class="zoom" loading="lazy" decoding="async" src="media/fig/s_beyond.jpg" alt="Physical interactions beyond dropping: baguette bending and paper stretching"></div>
-        <figcaption><b>Physical interactions beyond dropping.</b> RealDrop supports diverse external manipulations, including paper stretching and bending.</figcaption>
-      </figure>
-    </div>
-  </div>
-</section>
-
-<!-- CITATION -->
-<section class="sec center" id="cite">
-  <div class="wrap-copy">
-    <h2 class="hl-head rv" style="font-size:clamp(28px,4.2vw,44px)">Making Objects Drop as They Should from a Single Image</h2>
-    <p class="authors rv">Anonymous Authors</p>
-    <div class="bib rv">
-      <div class="bib-head"><span>BibTeX</span><button class="copy-btn" id="copyBib" type="button">Copy</button></div>
+<!-- BibTeX -->
+<section class="section" id="bibtex">
+  <div class="container">
+    <div class="section__head"><h2>BibTeX</h2></div>
+    <div class="code">
+      <button class="button" id="copyBib" type="button">Copy</button>
 <pre id="bibtex">@inproceedings{realdrop2027,
   title     = {Making Objects Drop as They Should from a Single Image},
   author    = {Anonymous},
@@ -300,9 +306,6 @@
 </section>
 
 </main>
-
-<footer>
-</footer>
 
 <div class="lb" id="lb" hidden><img alt=""></div>
 </body>
