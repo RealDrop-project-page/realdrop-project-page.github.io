@@ -1,22 +1,22 @@
 /* RealDrop project page — layout and type follow the 4DAnyone page:
-   black canvas, Lato, one content width, left-aligned text. */
+   Lato, one content width, left-aligned text; light palette. */
 
 :root {
-  --bg: #000;
-  --surface-deep: #121214;
-  --surface: #1D1D1F;
-  --surface-hover: #2A2A2D;
-  --border: #424245;
-  --border-strong: #55555A;
+  --bg: #fff;
+  --surface-deep: #f5f5f7;
+  --surface: #ececf0;
+  --surface-hover: #e3e3e8;
+  --border: #d2d2d7;
+  --border-strong: #b8b8bf;
 
-  --text: #F5F5F7;
-  --text-soft: #C7C7CC;
-  --text-muted: #8E8E93;
+  --text: #1d1d1f;
+  --text-soft: #1d1d1f;
+  --text-muted: #1d1d1f;
 
-  --link: #3274D8;
-  --accent: #40A5EB;
-  --accent-soft: #6E85DF;
-  --accent-teal: #52BBB1;
+  --link: #0066cc;
+  --accent: #0071e3;
+  --accent-soft: #5856d6;
+  --accent-teal: #0f9d8f;
 
   --font-sans: "Lato", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
     "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, Helvetica, Arial, sans-serif;
@@ -43,7 +43,7 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  color-scheme: dark;
+  color-scheme: light;
   scroll-behavior: smooth;
 }
 
@@ -125,7 +125,7 @@ ul.prose li + li { margin-top: 0.5em; }
 .authors { display: flex; flex-wrap: wrap; gap: 0.2rem 1.15rem; color: var(--text); font-size: var(--step-1); letter-spacing: 0.011em; }
 .authors__item { white-space: nowrap; }
 .authors sup, .affiliations sup { font-size: 0.8rem; font-weight: 700; margin-left: 0.1em; }
-.authors sup { color: var(--accent); }
+.authors sup { color: var(--link); }
 .affiliations { display: flex; flex-wrap: wrap; gap: 0.2rem 1.15rem; margin-top: 0.6rem; color: var(--text); font-size: var(--step-1); letter-spacing: 0.011em; }
 .affiliations a { color: inherit; }
 .hero__teaser { margin-top: clamp(2rem, 5vw, 3rem); }
@@ -135,7 +135,7 @@ ul.prose li + li { margin-top: 0.5em; }
 .frame {
   overflow: hidden;
   border-radius: var(--radius-media);
-  background: #fff;
+  background: var(--surface-deep);
 }
 .frame > video { width: 100%; }
 
@@ -145,8 +145,8 @@ ul.prose li + li { margin-top: 0.5em; }
 .fig { margin: 0; width: 100%; max-width: var(--w, 100%); }
 .fig + .fig { margin-top: 2.5rem; }
 .plate {
-  padding: 0.75rem;
-  border-radius: var(--radius-media);
+  border-radius: 6px;
+  overflow: hidden;
   background: #fff;
 }
 .plate img { width: 100%; cursor: zoom-in; }
@@ -286,7 +286,7 @@ table.res {
   display: grid;
   place-items: center;
   padding: 2rem;
-  background: rgb(0 0 0 / 0.92);
+  background: rgb(255 255 255 / 0.96);
   cursor: zoom-out;
 }
 .lb[hidden] { display: none; }
@@ -302,7 +302,6 @@ table.res {
   .authors sup, .affiliations sup { font-size: 0.7rem; }
   .grid2, .tables { grid-template-columns: minmax(0, 1fr); }
   .tables > div { min-width: 0; overflow-x: auto; }
-  .plate { padding: 0.5rem; border-radius: 12px; }
   .abstract { text-align: left; }
 }
 
@@ -311,11 +310,17 @@ table.res {
   .hero__title-main { animation: none; }
 }
 
+.frame + .fig, .fig + .frame { margin-top: 2.5rem; }
+.panel > * + * { margin-top: 2.5rem; }
+.panel .caption + .plate, .panel .caption + .frame { margin-top: 2.5rem; }
+
 /* Hero block centered, as on the 4DAnyone page */
 .hero .container > .hero__title,
 .hero .container > .hero__title > span { text-align: center; }
 .hero .authors,
 .hero .affiliations { justify-content: center; }
+@media (max-width: 720px) { .fig[style*="max-width:50%"] { max-width: 100% !important; } }
+.ablation .fig + .fig { margin-top: 4rem; }
 
 /* More air between figures and videos */
 .fig + .fig, .frame + .fig, .fig + .frame, .panel > * + *,
@@ -340,3 +345,9 @@ table.res {
   .hero .container > .hero__title > .hero__title-text, .hero__title-text > span { text-align: center; }
   .hero__logo { height: 3.2rem; }
 }
+
+/* Title breaks after the longer first line */
+.hero__title, .hero__title-text { text-wrap: wrap; }
+@media (max-width: 720px) { .br-wide { display: none; } }
+
+.panel > .frame + .caption, .panel > div > .frame + .caption { margin-top: 0.85rem; }
