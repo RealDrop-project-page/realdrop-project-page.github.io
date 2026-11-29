@@ -37,9 +37,10 @@
     </div>
   </div>
   <div class="container hero__teaser">
-    <div class="frame">
-      <video src="media/video/results.mp4" poster="media/video/results.jpg" muted loop playsinline preload="metadata" aria-label="RealDrop results: objects reconstructed from single images dropping, fracturing and spilling"></video>
-    </div>
+    <figure class="fig">
+      <div class="plate"><img decoding="async" fetchpriority="high" src="media/fig/teaser.jpg" width="1920" height="1245" alt="RealDrop teaser: bowls, plates, a cake, a wine bottle and apples reconstructed from single images and their impact responses"></div>
+      <figcaption class="caption">RealDrop reconstructs physically interactive 3D objects from a single image and predicts how they realistically respond when dropped.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -48,10 +49,6 @@
   <div class="container">
     <div class="section__head"><h2>Abstract</h2></div>
     <p class="abstract">Single-image physical reconstruction aims to recover a 3D asset that not only matches appearance but also responds realistically to physical interactions. We focus on object dropping, a particularly revealing setting where impact can trigger diverse and coupled responses, including rebound, deformation, fracture, component motion, liquid release, and splash. However, existing physics-aware reconstruction methods often rely on deformation-dominated physical representations, causing materially complex objects to collapse to overly simple or physically incorrect impact behaviors. We present <b>RealDrop</b>, a framework for predicting realistic dropping responses from a single image. RealDrop constructs part-aware physical assets and introduces a <b>Stress-Responsive Particle System (SRPS)</b> that supports appropriate solid responses from elastic rebound to spatially coherent fracture, together with an <b>SPH-based formulation</b> for liquid dynamics. These representations allow distinct physical behaviors to coexist and interact within heterogeneous objects. We further introduce <b>PhysLab</b>, which turns physical-property inference from appearance-based prediction into consequence-driven verification by executing predicted properties through simulation and iteratively correcting those that produce physically inconsistent outcomes. Extensive experiments demonstrate that RealDrop produces substantially more realistic and expressive impact responses across diverse single-image inputs.</p>
-    <figure class="fig">
-      <div class="plate"><img loading="lazy" decoding="async" src="media/fig/teaser.jpg" width="1920" height="1245" alt="RealDrop teaser: bowls, plates, a cake, a wine bottle and apples reconstructed from single images and their impact responses"></div>
-      <figcaption class="caption">RealDrop reconstructs physically interactive 3D objects from a single image and predicts how they realistically respond when dropped.</figcaption>
-    </figure>
   </div>
 </section>
 
