@@ -316,3 +316,12 @@ table.res {
 .hero .container > .hero__title > span { text-align: center; }
 .hero .authors,
 .hero .affiliations { justify-content: center; }
+
+/* More air between figures and videos */
+.fig + .fig, .frame + .fig, .fig + .frame, .panel > * + *,
+.panel .caption + .plate, .panel .caption + .frame, .abstract + .fig { margin-top: 4rem; }
+.ablation .fig + .fig { margin-top: 4.5rem; }
+.grid2 { gap: 4rem 2.5rem; margin-top: 4rem; }
+.col { gap: 4rem; }
+.panel > .fig + .fig { margin-top: 4rem; }
+#abstract .section__head h2 { text-align: center; }

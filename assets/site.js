@@ -9,7 +9,7 @@
       const v = e.target;
       if (e.isIntersecting) {
         visible.add(v);
-        if (!v.closest('[hidden]')) { load(v); if (!reduce) v.play().catch(() => {}); }
+        if (!v.closest('[hidden]')) load(v);
       } else {
         visible.delete(v);
         v.pause();
@@ -31,7 +31,6 @@
         panel.querySelectorAll('video').forEach(v => {
           if (!on) { v.pause(); return; }
           load(v);
-          if (!reduce && visible.has(v)) v.play().catch(() => {});
         });
       });
       if (focus) tab.focus();
