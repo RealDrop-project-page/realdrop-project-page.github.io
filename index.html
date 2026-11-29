@@ -13,8 +13,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261129b">
-<script src="assets/site.js?v=20261129b" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=20261129c">
+<script src="assets/site.js?v=20261129c" defer></script>
 </head>
 <body>
 <main id="top">
@@ -52,31 +52,15 @@
 <section class="section" id="method">
   <div class="container">
     <div class="section__head"><h2>Method</h2></div>
-    <p class="prose">Given a single image, RealDrop reconstructs a part-aware 3D Gaussian asset and simulates solid and liquid components using our Stress-Responsive Particle System (SRPS) and SPH-based simulation, respectively. To infer physical properties without observed interactions, we introduce PhysLab, a VLM-guided simulation-in-the-loop framework.</p>
-    <figure class="fig" style="margin-top:2rem">
+    <figure class="fig">
       <div class="plate"><img loading="lazy" decoding="async" src="media/fig/overview.jpg" width="1920" height="1012" alt="Overview of RealDrop: part-aware reconstruction, physical inference and hypothesis, and PhysLab with the Stress-Responsive Particle System"></div>
       <figcaption class="caption"><b>Overview of RealDrop.</b> Given a single image, RealDrop reconstructs a part-aware Gaussian asset and initializes component-wise physical properties and expected impact behaviors. PhysLab treats these properties as executable hypotheses and iteratively refines them through simulation and rendered feedback. The resulting asset combines SRPS for solid responses with an SPH-based liquid model.</figcaption>
     </figure>
-
-    <h3 class="sub">Part-Aware Physical Asset Construction</h3>
-    <p class="prose">We first construct a part-decomposed 3D asset following OmniPart, decoded into 3D Gaussian primitives that serve as the appearance representation. A VLM agent inspects each semantic part and determines whether it should be modeled as a solid body or a hollow shell, and whether a hollow part contains internal material; hidden contents such as liquid are completed by inpainting and added as an additional part. The completed asset is sampled into simulation particles on a shared lattice, and the reconstructed Gaussians are bound to the particles of the corresponding parts so that appearance follows the physical evolution of each part.</p>
-
-    <h3 class="sub">Stress-Responsive Particle System</h3>
-    <p class="prose">SRPS combines energy-driven bond failure with stress-guided, spatially coherent crack propagation. It maintains persistent material connectivity for solids and explicitly evolves this connectivity as cracks form and propagate.</p>
-    <ul class="prose">
-      <li><strong>Energy-driven bond failure.</strong> A bond becomes eligible for tensile failure only when it is stretched and stores sufficient elastic energy to overcome the material fracture energy.</li>
-      <li><strong>Stress-guided crack initiation.</strong> The local stress tensor is estimated from the surviving material connections; regions of high tensile stress provide crack nucleation candidates, and the principal tensile direction determines the local crack orientation.</li>
-      <li><strong>Finite crack propagation.</strong> Local peak selection retains only locally dominant failure candidates, and each crack is represented by a union of finite disks that a bond must intersect to extend it.</li>
-      <li><strong>SPH-based liquid simulation.</strong> Liquid particles interact through dynamically updated neighborhoods and exchange forces with solid particles. Leakage occurs once fracture produces a sufficiently large opening; the liquid surface is rendered with surface-aligned anisotropic Gaussians.</li>
-    </ul>
-    <figure class="fig" style="margin-top:2rem">
+    <figure class="fig">
       <div class="plate"><img loading="lazy" decoding="async" src="media/fig/mechanism.jpg" width="1920" height="647" alt="Mechanistic comparison of MPM, spring-mass and SRPS fracture"></div>
       <figcaption class="caption"><b>Mechanistic comparison with Spring–Mass and MPM.</b> Spring–Mass breaks bonds using local stretch thresholds, often causing either excessive fragmentation or no fracture, while standard MPM preserves a continuous material representation and does not natively form crack surfaces. SRPS uses stress-guided bond failure and energy-consistent crack-front propagation to produce spatially coherent fractures.</figcaption>
     </figure>
-
-    <h3 class="sub">PhysLab: Simulation-Guided Physical Property Inference</h3>
-    <p class="prose">The agent predicts the expected dropping behavior and initial physical configuration of each part, including its material type and parameters. RealDrop then simulates and renders the interaction, providing the rendered results and CLIP<sub>sim</sub> score as feedback. The agent identifies discrepancies between the simulated and expected behaviors and iteratively refines the corresponding physical properties, performing at most five refinement rounds.</p>
-    <figure class="fig" style="margin-top:2rem">
+    <figure class="fig">
       <div class="plate"><img loading="lazy" decoding="async" src="media/fig/physlab.jpg" width="1920" height="774" alt="PhysLab: part decomposition, physical property inference with a VLM, simulation and rendering, and structured part-wise properties"></div>
       <figcaption class="caption"><b>PhysLab.</b> From the input image and its part decomposition, the VLM agent (Qwen3) predicts material and fracture properties for each part. The hypothesized properties are verified through simulation and rendering, yielding structured part-wise properties (<i>E</i>, <i>ρ</i>, <i>G</i><sub>c</sub>, cohesion).</figcaption>
     </figure>
@@ -229,21 +213,6 @@
   </div>
 </section>
 
-<!-- BibTeX -->
-<section class="section" id="bibtex">
-  <div class="container">
-    <div class="section__head"><h2>BibTeX</h2></div>
-    <div class="code">
-      <button class="button" id="copyBib" type="button">Copy</button>
-<pre id="bibtex">@inproceedings{realdrop2027,
-  title     = {Making Objects Drop as They Should from a Single Image},
-  author    = {Anonymous},
-  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
-  year      = {2027}
-}</pre>
-    </div>
-  </div>
-</section>
 
 </main>
 

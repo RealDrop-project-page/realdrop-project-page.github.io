@@ -59,7 +59,7 @@
 
   // Copy BibTeX
   const btn = document.getElementById('copyBib');
-  btn.addEventListener('click', async () => {
+  if (btn) btn.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(document.getElementById('bibtex').textContent);
       btn.textContent = 'Copied';
