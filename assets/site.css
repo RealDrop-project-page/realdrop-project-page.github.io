@@ -372,3 +372,15 @@ table.res {
 .vblock + .vblock { margin-top: 4.5rem; }
 .vblock__title { margin: 0 0 1rem; font-size: var(--step-1); }
 .vblock > .frame + .caption, .vblock > div > .frame + .caption { margin-top: 0.85rem; }
+
+/* Seek bar under each video */
+.scrub { display: flex; align-items: center; gap: 0.75rem; margin-top: 0.6rem; }
+.scrub input { flex: 1; height: 18px; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; cursor: pointer; --p: 0%; }
+.scrub input::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--accent) var(--p), var(--border) var(--p)); }
+.scrub input::-moz-range-track { height: 4px; border-radius: 2px; background: var(--border); }
+.scrub input::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--accent); }
+.scrub input::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; margin-top: -4px; border-radius: 50%; background: var(--accent); border: 0; }
+.scrub input::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 0; }
+.scrub__t { min-width: 6.5em; text-align: right; font-size: 0.8125rem; font-variant-numeric: tabular-nums; color: var(--text-muted); }
+.scrub + .caption { margin-top: 0.5rem; }
+.frame + .scrub + .fig, .frame + .scrub + .frame { margin-top: 4rem; }
