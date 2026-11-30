@@ -14,8 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261130f">
-<script src="assets/site.js?v=20261130f" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=20261130g">
+<script src="assets/site.js?v=20261130g" defer></script>
 </head>
 <body>
 <main id="top">
@@ -60,6 +60,7 @@
       <div class="plate"><img loading="lazy" decoding="async" src="media/fig/overview.jpg" width="1920" height="1012" alt="Overview of RealDrop: part-aware reconstruction, physical inference and hypothesis, and PhysLab with the Stress-Responsive Particle System"></div>
       <figcaption class="caption"><b>Overview of RealDrop.</b> Given a single image, RealDrop reconstructs a part-aware Gaussian asset and initializes component-wise physical properties and expected impact behaviors. PhysLab then treats these properties as executable hypotheses and iteratively refines them through simulation and rendered feedback. The resulting physical asset combines our Stress-Responsive Particle System (SRPS) for solid responses with an SPH-based liquid model, enabling realistic and coupled dropping responses across heterogeneous components.</figcaption>
     </figure>
+    <h3 class="vblock__title fig-title">Stress-Responsive Particle System (SRPS)</h3>
     <figure class="fig">
       <div class="plate"><img loading="lazy" decoding="async" src="media/fig/mechanism.jpg" width="1920" height="647" alt="Mechanistic comparison of MPM, spring-mass and SRPS fracture"></div>
       <figcaption class="caption"><b>Mechanistic comparison with Spring–Mass and MPM.</b> Spring–Mass breaks bonds using local stretch thresholds, often causing either excessive fragmentation or no fracture, while standard MPM preserves a continuous material representation and does not natively form crack surfaces. Our method uses stress-guided bond failure and energy-consistent crack-front propagation to produce spatially coherent fractures.</figcaption>
@@ -151,7 +152,7 @@
       <div class="col">
         <figure class="fig" style="--w:344px">
           <div class="plate"><img loading="lazy" decoding="async" src="media/fig/abl_srps.jpg" alt="Ablation: without peak selection, without SRPS, full model on a mug"></div>
-          <figcaption class="caption"><b>Ablation study of SRPS.</b></figcaption>
+          <figcaption class="caption"><b>Ablation study.</b></figcaption>
         </figure>
         <figure class="fig" style="--w:452px">
           <div class="plate"><img loading="lazy" decoding="async" src="media/fig/abl_liquid.jpg" alt="Ablation of liquid modeling on a wine bottle"></div>
