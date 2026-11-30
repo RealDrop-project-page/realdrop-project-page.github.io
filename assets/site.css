@@ -351,3 +351,19 @@ table.res {
 @media (max-width: 720px) { .br-wide { display: none; } }
 
 .panel > .frame + .caption, .panel > div > .frame + .caption { margin-top: 0.85rem; }
+
+/* Tabs wrap instead of scrolling when labels are long */
+.tabs__platter { overflow-x: visible; }
+.tabs__list { flex-wrap: wrap; min-width: 0; }
+.tabs__tab { flex: 1 1 auto; white-space: normal; }
+
+/* Play button overlay */
+.frame { position: relative; cursor: pointer; }
+.frame::after {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px;
+  border-radius: 50%; background: rgb(29 29 31 / 0.62) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 5.5v13l11-6.5z' fill='%23fff'/%3E%3C/svg%3E") center/30px no-repeat;
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  opacity: 0; transition: opacity .2s; pointer-events: none;
+}
+.frame.is-paused::after { opacity: 1; }
+.frame:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }

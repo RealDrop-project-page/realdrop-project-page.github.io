@@ -18,6 +18,18 @@
   }, { rootMargin: '200px 0px' });
   document.querySelectorAll('video').forEach(v => io.observe(v));
 
+  // Click-to-play frames: no native control bar, so burned-in references stay visible
+  document.querySelectorAll('.frame').forEach(fr => {
+    const v = fr.querySelector('video'); if (!v) return;
+    fr.classList.add('is-paused');
+    fr.tabIndex = 0; fr.setAttribute('role', 'button'); fr.setAttribute('aria-label', 'Play or pause video');
+    const toggle = () => { load(v); if (v.paused) v.play().catch(() => {}); else v.pause(); };
+    fr.addEventListener('click', toggle);
+    fr.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+    v.addEventListener('play', () => fr.classList.remove('is-paused'));
+    v.addEventListener('pause', () => fr.classList.add('is-paused'));
+  });
+
   // Tabs
   document.querySelectorAll('[data-tabs]').forEach(group => {
     const tabs = [...group.querySelectorAll('[role="tab"]')];

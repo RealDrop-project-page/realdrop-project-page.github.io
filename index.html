@@ -14,8 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261129l">
-<script src="assets/site.js?v=20261129l" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=20261130b">
+<script src="assets/site.js?v=20261130b" defer></script>
 </head>
 <body>
 <main id="top">
@@ -70,35 +70,35 @@
 <!-- Video results -->
 <section class="section" id="videos">
   <div class="container">
-    <div class="section__head"><h2>Video Results</h2></div>
+    <div class="section__head"><h2>Video Comparisons</h2></div>
     <div data-tabs>
-      <div class="tabs__platter"><div class="tabs__list" role="tablist" aria-label="Video results">
-        <button class="tabs__tab" role="tab" aria-selected="true" aria-controls="v-sota" id="vt-sota">State-of-the-Art Methods</button>
-        <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="v-mat" id="vt-mat" tabindex="-1">Material Responses</button>
-        <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="v-agent" id="vt-agent" tabindex="-1">Coding Agents</button>
-        <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="v-world" id="vt-world" tabindex="-1">World Models</button>
-        <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="v-more" id="vt-more" tabindex="-1">Additional Results</button>
+      <div class="tabs__platter"><div class="tabs__list" role="tablist" aria-label="Video comparisons">
+        <button class="tabs__tab" role="tab" aria-selected="true" aria-controls="v-sota" id="vt-sota">vs. Physics-Based 4D Generation</button>
+        <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="v-mat" id="vt-mat" tabindex="-1">vs. Fracture Simulation</button>
+        <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="v-agent" id="vt-agent" tabindex="-1">vs. Coding Agent and Video Generation</button>
+        <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="v-world" id="vt-world" tabindex="-1">vs. World Models</button>
+        <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="v-more" id="vt-more" tabindex="-1">More RealDrop Results</button>
       </div></div>
       <div class="panel" role="tabpanel" id="v-sota" aria-labelledby="vt-sota">
-        <div class="frame"><video data-src="media/video/comp_sota.mp4?v=cite" poster="media/video/comp_sota.jpg?v=cite" muted loop playsinline preload="none" controls></video></div>
-        <p class="caption"><b>Comparison with State-of-the-Art Methods</b></p>
+        <div class="frame"><video data-src="media/video/comp_sota.mp4?v=cite" poster="media/video/comp_sota.jpg?v=cite" muted loop playsinline preload="none"></video></div>
+        <p class="caption">Objects reconstructed from a single image and dropped onto the ground: RealDrop compared with physics-based 4D generation methods (PhysGM, OmniPhysGS, DreamPhysics, Phys4DGen)</p>
       </div>
       <div class="panel" role="tabpanel" id="v-mat" aria-labelledby="vt-mat" hidden>
-        <div class="frame"><video data-src="media/video/comp_material.mp4?v=cite" poster="media/video/comp_material.jpg?v=cite" muted loop playsinline preload="none" controls></video></div>
-        <p class="caption"><b>Comparison of Material-Dependent Impact Responses</b></p>
+        <div class="frame"><video data-src="media/video/comp_material.mp4?v=cite" poster="media/video/comp_material.jpg?v=cite" muted loop playsinline preload="none"></video></div>
+        <p class="caption">Elastic and brittle objects dropped onto the ground: RealDrop compared with fracture simulation methods (Breaking Good, GaussianFluent, GS Fracture)</p>
       </div>
       <div class="panel" role="tabpanel" id="v-agent" aria-labelledby="vt-agent" hidden>
-        <div class="frame"><video data-src="media/video/comp_agents.mp4?v=cite" poster="media/video/comp_agents.jpg?v=cite" muted loop playsinline preload="none" controls></video></div>
-        <p class="caption"><b>Comparison with Coding Agents and Video Generation Methods</b></p>
+        <div class="frame"><video data-src="media/video/comp_agents.mp4?v=cite" poster="media/video/comp_agents.jpg?v=cite" muted loop playsinline preload="none"></video></div>
+        <p class="caption">Bowls dropped under varying drop height, impact surface, and initial speed: RealDrop compared with a coding agent writing its own simulation (Codex) and an image-to-video model (Wan2.2)</p>
       </div>
       <div class="panel" role="tabpanel" id="v-world" aria-labelledby="vt-world" hidden>
-        <div class="frame"><video data-src="media/video/comp_worldmodel.mp4?v=cite" poster="media/video/comp_worldmodel.jpg?v=cite" muted loop playsinline preload="none" controls></video></div>
-        <p class="caption"><b>Comparison with Video Generation and World Models</b></p>
+        <div class="frame"><video data-src="media/video/comp_worldmodel.mp4?v=cite" poster="media/video/comp_worldmodel.jpg?v=cite" muted loop playsinline preload="none"></video></div>
+        <p class="caption">Multi-object impacts (a cube falling onto a block house, a ball rolling into a glass of water, a ball striking a glass tabletop): RealDrop compared with video generation and world models (Wan2.2, HyNoMas, PhysisForcing, Cosmos3)</p>
       </div>
       <div class="panel" role="tabpanel" id="v-more" aria-labelledby="vt-more" hidden>
         <div style="max-width:520px;margin-inline:auto">
-          <div class="frame"><video data-src="media/video/more_results.mp4" poster="media/video/more_results.jpg" muted loop playsinline preload="none" controls></video></div>
-          <p class="caption"><b>Additional Results</b></p>
+          <div class="frame"><video data-src="media/video/more_results.mp4" poster="media/video/more_results.jpg" muted loop playsinline preload="none"></video></div>
+          <p class="caption">Additional RealDrop results on diverse objects</p>
         </div>
       </div>
     </div>
@@ -108,13 +108,12 @@
 <!-- Qualitative comparison -->
 <section class="section" id="comparison">
   <div class="container">
-    <div class="section__head"><h2>Qualitative Comparison</h2></div>
+    <div class="section__head"><h2>Figure Comparisons</h2></div>
     <div data-tabs>
       <div class="tabs__platter"><div class="tabs__list" role="tablist" aria-label="Comparison sets">
-        <button class="tabs__tab" role="tab" aria-selected="true" aria-controls="c-sota" id="ct-sota">State-of-the-Art Methods</button>
-        <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="c-frac" id="ct-frac" tabindex="-1">Fracture Simulation</button>
-        <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="c-agent" id="ct-agent" tabindex="-1">Agent-Based Methods</button>
-        <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="c-video" id="ct-video" tabindex="-1">Video Generation and World Models</button>
+        <button class="tabs__tab" role="tab" aria-selected="true" aria-controls="c-sota" id="ct-sota">vs. Physics-Based 4D Generation</button>
+        <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="c-frac" id="ct-frac" tabindex="-1">vs. Fracture Simulation</button>
+        <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="c-video" id="ct-video" tabindex="-1">vs. Video Generation and World Models</button>
       </div></div>
 
       <div class="panel" role="tabpanel" id="c-sota" aria-labelledby="ct-sota">
@@ -132,13 +131,6 @@
         <figure class="fig" style="--w:990px">
           <div class="plate"><img loading="lazy" decoding="async" src="media/fig/s_bowls.jpg" alt="Fracture results on four bowls compared with GaussianFluent"></div>
           <figcaption class="caption"><b>Fracture results on four bowls: RealDrop vs. GaussianFluent (CD-MPM).</b> RealDrop breaks the bowls into separate fragments that retain their original shape and surface patterns, whereas GaussianFluent causes the bowls to deform and collapse.</figcaption>
-        </figure>
-      </div>
-
-      <div class="panel" role="tabpanel" id="c-agent" aria-labelledby="ct-agent" hidden>
-        <figure class="fig" style="--w:992px">
-          <div class="plate"><img loading="lazy" decoding="async" src="media/fig/s_conditions.jpg" alt="RealDrop simulations of nine instances under varying drop height, impact surface and initial speed"></div>
-          <figcaption class="caption"><b>RealDrop simulations of nine instances under varying impact conditions.</b> Rows vary drop height (0.4, 0.9, and 1.5 m), impact surface (stone, wood, and carpet), and initial speed (0, 2.5, and 5 m/s).</figcaption>
         </figure>
       </div>
 
@@ -190,6 +182,10 @@
       <div class="plate"><img loading="lazy" decoding="async" src="media/fig/s_fracture.jpg" alt="Impact-induced fracture of various fragile objects"></div>
       <figcaption class="caption"><b>Qualitative results of impact-induced fracture.</b> RealDrop produces distinct fragments across a variety of fragile objects.</figcaption>
     </figure>
+    <figure class="fig" style="--w:992px">
+          <div class="plate"><img loading="lazy" decoding="async" src="media/fig/s_conditions.jpg" alt="RealDrop simulations of nine instances under varying drop height, impact surface and initial speed"></div>
+          <figcaption class="caption"><b>RealDrop simulations of nine instances under varying impact conditions.</b> Rows vary drop height (0.4, 0.9, and 1.5 m), impact surface (stone, wood, and carpet), and initial speed (0, 2.5, and 5 m/s).</figcaption>
+        </figure>
     <div class="grid2">
       <div class="col">
         <figure class="fig" style="--w:474px">
