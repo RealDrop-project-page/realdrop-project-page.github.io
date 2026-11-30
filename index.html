@@ -84,12 +84,12 @@
     <div class="vblock">
       <h3 class="vblock__title">Comparison with Coding Agent and Video Generation Model</h3>
       <div class="frame"><video data-src="media/video/comp_agents.mp4?v=cite" poster="media/video/comp_agents.jpg?v=cite" muted loop playsinline preload="none"></video></div>
-      <p class="caption"><b>Fracture under varying drop conditions.</b> Each group shows one bowl, with results from RealDrop, Codex (GPT-6.2 Astra), and Wan2.2. The drop height (0.4, 0.9, and 1.5 m), the impact surface (stone, wood, and carpet), and the initial speed (0, 2.5, and 5 m/s) are varied in turn.</p>
+      <p class="caption"><b>Fracture under varying drop conditions.</b> Each group shows one bowl, with results from RealDrop, Codex (GPT-6.2 Astra), and Wan2.2.</p>
     </div>
     <div class="vblock">
       <h3 class="vblock__title">Comparison with Video Generation and World Models</h3>
       <div class="frame"><video data-src="media/video/comp_worldmodel.mp4?v=cite" poster="media/video/comp_worldmodel.jpg?v=cite" muted loop playsinline preload="none"></video></div>
-      <p class="caption"><b>Physical consistency in multi-object impacts: RealDrop vs. video generation and world models.</b> Three scenarios are shown: a wooden cube falling onto a house assembled from separate rigid toy blocks, a ball rolling into a water-filled glass near the edge of a table, and a falling sphere striking a glass tabletop supporting multiple objects.</p>
+      <p class="caption"><b>Physical consistency in multi-object impacts: RealDrop vs. video generation and world models.</b> A wooden cube falls onto a house assembled from separate rigid toy blocks. Wan2.2 shows an implausibly slow descent, with the cube eventually resting on the sloped roof without destabilizing the structure. HyNoMas incorrectly flattens the rigid triangular roof as though it were soft. PhysisForcing duplicates the falling cube after impact, leaving one cube on the roof while another moves away. Cosmos 3 generates an additional cube even before impact, with the two cubes subsequently following different trajectories. In contrast, RealDrop captures the impact knocking the roof aside and dislodging the upper supporting blocks, which fall and settle separately while the lower structure remains standing. <b>Additional comparisons of physical consistency in multi-object interactions.</b> Two scenarios are considered: a ball rolling into a water-filled glass near the edge of a table, and a falling sphere striking a glass tabletop supporting multiple objects.</p>
     </div>
     <div class="vblock">
       <h3 class="vblock__title">More Results</h3>
@@ -152,17 +152,17 @@
       <div class="col">
         <figure class="fig" style="--w:344px">
           <div class="plate"><img loading="lazy" decoding="async" src="media/fig/abl_srps.jpg" alt="Ablation: without peak selection, without SRPS, full model on a mug"></div>
-          <figcaption class="caption"><b>Ablation study.</b> Without fracture-aware simulation (w/o SRPS), the mug remains largely connected after hitting the ground, reducing the response to deformation rather than fracture; without peak selection, it breaks into excessive fragments. The full model enables impact-induced breakup and produces fragments consistent with the expected behavior of fragile materials.</figcaption>
+          <figcaption class="caption"><b>Ablation study.</b></figcaption>
         </figure>
         <figure class="fig" style="--w:452px">
           <div class="plate"><img loading="lazy" decoding="async" src="media/fig/abl_liquid.jpg" alt="Ablation of liquid modeling on a wine bottle"></div>
-          <figcaption class="caption"><b>Ablation of the liquid modeling.</b> Without liquid modeling, Gaussian particles disperse independently and fail to maintain a consistent liquid structure. The full model preserves collective liquid behavior, enabling plausible liquid release, flow, and spreading after the container is broken.</figcaption>
+          <figcaption class="caption"><b>Ablation of the liquid modeling.</b></figcaption>
         </figure>
       </div>
       <div class="col">
         <figure class="fig" style="--w:474px">
           <div class="plate"><img loading="lazy" decoding="async" src="media/fig/s_physlab.jpg" alt="Part-aware modeling and PhysLab ablation on an apple-filled ceramic bowl"></div>
-          <figcaption class="caption"><b>Qualitative evaluation of part-aware modeling and PhysLab.</b> Each row shows an impact sequence of the same apple-filled ceramic bowl. The first row removes part-aware modeling, assigning the same physical properties to the bowl and apples. The second and third rows replace PhysLab with a Single-Pass VLM and the pretrained 24-layer Transformer from PhysGM, respectively, while retaining the same SRPS simulator. The Single-Pass VLM predicts overly soft properties, causing the bowl to deform rather than fracture, whereas the PhysGM-based predictor identifies the bowl as rigid but produces physical parameters that do not lead to fracture. The full RealDrop model produces distinct bowl fragments while keeping the apples intact.</figcaption>
+          <figcaption class="caption"><b>Qualitative evaluation of part-aware modeling and our proposed PhysLab.</b> Each row shows an impact sequence of the same apple-filled ceramic bowl. The first row removes part-aware modeling, assigning the same physical properties to the bowl and apples. The second and third rows replace PhysLab with two alternative physical-property inference strategies: a Single-Pass VLM and the pretrained 24-layer Transformer from PhysGM, respectively, while retaining the same downstream SRPS simulator. The Single-Pass VLM predicts overly soft properties, causing the bowl to deform rather than fracture, whereas the PhysGM-based predictor identifies the bowl as rigid but produces physical parameters that do not lead to fracture. The full RealDrop model produces distinct bowl fragments while keeping the apples intact.</figcaption>
         </figure>
       </div>
     </div>
