@@ -14,8 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261130b">
-<script src="assets/site.js?v=20261130b" defer></script>
+<link rel="stylesheet" href="assets/site.css?v=20261130d">
+<script src="assets/site.js?v=20261130d" defer></script>
 </head>
 <body>
 <main id="top">
@@ -71,35 +71,31 @@
 <section class="section" id="videos">
   <div class="container">
     <div class="section__head"><h2>Video Comparisons</h2></div>
-    <div data-tabs>
-      <div class="tabs__platter"><div class="tabs__list" role="tablist" aria-label="Video comparisons">
-        <button class="tabs__tab" role="tab" aria-selected="true" aria-controls="v-sota" id="vt-sota">vs. Physics-Based 4D Generation</button>
-        <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="v-mat" id="vt-mat" tabindex="-1">vs. Fracture Simulation</button>
-        <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="v-agent" id="vt-agent" tabindex="-1">vs. Coding Agent and Video Generation</button>
-        <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="v-world" id="vt-world" tabindex="-1">vs. World Models</button>
-        <button class="tabs__tab" role="tab" aria-selected="false" aria-controls="v-more" id="vt-more" tabindex="-1">More RealDrop Results</button>
-      </div></div>
-      <div class="panel" role="tabpanel" id="v-sota" aria-labelledby="vt-sota">
-        <div class="frame"><video data-src="media/video/comp_sota.mp4?v=cite" poster="media/video/comp_sota.jpg?v=cite" muted loop playsinline preload="none"></video></div>
-        <p class="caption">Objects reconstructed from a single image and dropped onto the ground: RealDrop compared with physics-based 4D generation methods (PhysGM, OmniPhysGS, DreamPhysics, Phys4DGen)</p>
-      </div>
-      <div class="panel" role="tabpanel" id="v-mat" aria-labelledby="vt-mat" hidden>
-        <div class="frame"><video data-src="media/video/comp_material.mp4?v=cite" poster="media/video/comp_material.jpg?v=cite" muted loop playsinline preload="none"></video></div>
-        <p class="caption">Elastic and brittle objects dropped onto the ground: RealDrop compared with fracture simulation methods (Breaking Good, GaussianFluent, GS Fracture)</p>
-      </div>
-      <div class="panel" role="tabpanel" id="v-agent" aria-labelledby="vt-agent" hidden>
-        <div class="frame"><video data-src="media/video/comp_agents.mp4?v=cite" poster="media/video/comp_agents.jpg?v=cite" muted loop playsinline preload="none"></video></div>
-        <p class="caption">Bowls dropped under varying drop height, impact surface, and initial speed: RealDrop compared with a coding agent writing its own simulation (Codex) and an image-to-video model (Wan2.2)</p>
-      </div>
-      <div class="panel" role="tabpanel" id="v-world" aria-labelledby="vt-world" hidden>
-        <div class="frame"><video data-src="media/video/comp_worldmodel.mp4?v=cite" poster="media/video/comp_worldmodel.jpg?v=cite" muted loop playsinline preload="none"></video></div>
-        <p class="caption">Multi-object impacts (a cube falling onto a block house, a ball rolling into a glass of water, a ball striking a glass tabletop): RealDrop compared with video generation and world models (Wan2.2, HyNoMas, PhysisForcing, Cosmos3)</p>
-      </div>
-      <div class="panel" role="tabpanel" id="v-more" aria-labelledby="vt-more" hidden>
-        <div style="max-width:520px;margin-inline:auto">
-          <div class="frame"><video data-src="media/video/more_results.mp4" poster="media/video/more_results.jpg" muted loop playsinline preload="none"></video></div>
-          <p class="caption">Additional RealDrop results on diverse objects</p>
-        </div>
+    <div class="vblock">
+      <h3 class="vblock__title">Comparison with Physics-Based 4D Generation Methods</h3>
+      <div class="frame"><video data-src="media/video/comp_sota.mp4?v=cite" poster="media/video/comp_sota.jpg?v=cite" muted loop playsinline preload="none"></video></div>
+      <p class="caption">Objects reconstructed from a single image and dropped onto the ground: RealDrop compared with physics-based 4D generation methods (PhysGM, OmniPhysGS, DreamPhysics, Phys4DGen)</p>
+    </div>
+    <div class="vblock">
+      <h3 class="vblock__title">Comparison with Fracture Simulation Methods</h3>
+      <div class="frame"><video data-src="media/video/comp_material.mp4?v=cite" poster="media/video/comp_material.jpg?v=cite" muted loop playsinline preload="none"></video></div>
+      <p class="caption">Elastic and brittle objects dropped onto the ground: RealDrop compared with fracture simulation methods (Breaking Good, GaussianFluent, GS Fracture)</p>
+    </div>
+    <div class="vblock">
+      <h3 class="vblock__title">Comparison with a Coding Agent and a Video Generation Model</h3>
+      <div class="frame"><video data-src="media/video/comp_agents.mp4?v=cite" poster="media/video/comp_agents.jpg?v=cite" muted loop playsinline preload="none"></video></div>
+      <p class="caption">Bowls dropped under varying drop height, impact surface, and initial speed: RealDrop compared with a coding agent writing its own simulation (Codex) and an image-to-video model (Wan2.2)</p>
+    </div>
+    <div class="vblock">
+      <h3 class="vblock__title">Comparison with Video Generation and World Models</h3>
+      <div class="frame"><video data-src="media/video/comp_worldmodel.mp4?v=cite" poster="media/video/comp_worldmodel.jpg?v=cite" muted loop playsinline preload="none"></video></div>
+      <p class="caption">Multi-object impacts (a cube falling onto a block house, a ball rolling into a glass of water, a ball striking a glass tabletop): RealDrop compared with video generation and world models (Wan2.2, HyNoMas, PhysisForcing, Cosmos3)</p>
+    </div>
+    <div class="vblock">
+      <h3 class="vblock__title">More RealDrop Results</h3>
+      <div style="max-width:520px;margin-inline:auto">
+        <div class="frame"><video data-src="media/video/more_results.mp4" poster="media/video/more_results.jpg" muted loop playsinline preload="none"></video></div>
+        <p class="caption">Additional RealDrop results on diverse objects</p>
       </div>
     </div>
   </div>

@@ -367,3 +367,8 @@ table.res {
 }
 .frame.is-paused::after { opacity: 1; }
 .frame:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+
+/* Video comparisons shown expanded, one after another */
+.vblock + .vblock { margin-top: 4.5rem; }
+.vblock__title { margin: 0 0 1rem; font-size: var(--step-1); }
+.vblock > .frame + .caption, .vblock > div > .frame + .caption { margin-top: 0.85rem; }
