@@ -387,3 +387,5 @@ table.res {
 
 .fig-title { margin-top: 4rem; }
 .fig-title + .fig { margin-top: 0 !important; }
+
+.venue { margin: 0.7rem 0 0; text-align: center; font-size: var(--step-0); font-weight: 700; }
